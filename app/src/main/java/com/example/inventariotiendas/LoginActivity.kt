@@ -3,8 +3,11 @@ package com.example.inventariotiendas
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import androidx.appcompat.app.AppCompatActivity
 import com.example.inventariotiendas.databinding.ActivityLoginBinding
+import com.example.inventariotiendas.databinding.DialogoCorreoBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
@@ -17,19 +20,31 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Firebase recuerda la sesión: si ya hay usuario, vamos directos a la lista
+        auth = Firebase.auth
+        if (auth.currentUser != null) {
+            startActivity(Intent(this, ListaTiendasActivity::class.java))
+            finish()
+            return
+        }
+
         // Usamos View Binding
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        // Instancia de FirebaseAuth
-        auth = Firebase.auth
+        binding.root.respetarBarras(arriba = false)
 
         // Botón de login
         binding.btnLogin.setOnClickListener {
             login()
         }
 
-        // TextView "¿Has olvidado tu contraseña?"
+        binding.edtPassword.setOnEditorActionListener { _, accion, _ ->
+            if (accion == EditorInfo.IME_ACTION_DONE && binding.btnLogin.isEnabled) login()
+            false
+        }
+
+        // Botón "¿Has olvidado tu contraseña?"
         binding.tvForgotPassword.setOnClickListener {
             showResetPasswordDialog()
         }
@@ -37,31 +52,33 @@ class LoginActivity : AppCompatActivity() {
 
     private fun login() {
         val email = binding.edtEmail.text.toString().trim()
-        val pass  = binding.edtPassword.text.toString().trim()
+        val pass  = binding.edtPassword.text.toString()
 
         // Validaciones básicas
         if (email.isEmpty() || pass.isEmpty()) {
-            showError("Email y contraseña son obligatorios")
+            showError("Escribe tu correo y tu contraseña")
             return
         }
 
         // Ocultamos el texto de error
         binding.tvError.visibility = View.GONE
-        // Mostramos un snack bar de carga
-        val snack = Snackbar.make(binding.root, "Iniciando sesión…", Snackbar.LENGTH_INDEFINITE)
-        snack.show()
+        mostrarEntrando(true)
 
         auth.signInWithEmailAndPassword(email, pass)
             .addOnSuccessListener {
-                snack.dismiss()
                 // Navegamos a la lista y cerramos esta actividad
                 startActivity(Intent(this, ListaTiendasActivity::class.java))
                 finish()
             }
             .addOnFailureListener { e ->
-                snack.dismiss()
-                showError(e.localizedMessage ?: "Error al autenticar")
+                mostrarEntrando(false)
+                showError(ErroresAcceso.mensaje(e, "No se pudo iniciar sesión"))
             }
+    }
+
+    private fun mostrarEntrando(entrando: Boolean) {
+        binding.btnLogin.isEnabled = !entrando
+        binding.btnLogin.text = if (entrando) "Entrando…" else "Entrar"
     }
 
     private fun showError(message: String) {
@@ -71,19 +88,20 @@ class LoginActivity : AppCompatActivity() {
 
     // Función para mostrar el diálogo de recuperación de contraseña
     private fun showResetPasswordDialog() {
-        val emailInput = androidx.appcompat.widget.AppCompatEditText(this)
-        emailInput.hint = "Introduce tu correo"
+        val dialogBinding = DialogoCorreoBinding.inflate(layoutInflater)
+        val emailInput = dialogBinding.edtCorreo
+        emailInput.setText(binding.edtEmail.text)
 
-        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+        val dialog = MaterialAlertDialogBuilder(this)
             .setTitle("Restablecer contraseña")
-            .setMessage("Introduce tu correo para recibir un email de recuperación")
-            .setView(emailInput)
+            .setMessage("Te enviaremos un correo para elegir una nueva.")
+            .setView(dialogBinding.root)
             .setPositiveButton("Enviar") { _, _ ->
                 val email = emailInput.text.toString().trim()
                 if (email.isNotEmpty()) {
                     sendPasswordResetEmail(email)
                 } else {
-                    showError("Debes introducir un correo válido")
+                    showError("Escribe tu correo para restablecer la contraseña")
                 }
             }
             .setNegativeButton("Cancelar", null)
@@ -99,7 +117,7 @@ class LoginActivity : AppCompatActivity() {
                 Snackbar.make(binding.root, "Correo de recuperación enviado", Snackbar.LENGTH_LONG).show()
             }
             .addOnFailureListener { e ->
-                showError(e.localizedMessage ?: "Error al enviar el correo")
+                showError(ErroresAcceso.mensaje(e, "No se pudo enviar el correo"))
             }
     }
 }

@@ -1,18 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Tema base de tu app -->
+<resources>
     <style name="Theme.InventarioTiendas" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Colores primarios, ajusta a los tuyos -->
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/primario</item>
+        <item name="colorPrimaryVariant">@color/primario</item>
+        <item name="colorOnPrimary">@color/sobre_primario</item>
+        <item name="colorSecondary">@color/primario</item>
+        <item name="colorSecondaryVariant">@color/primario</item>
+        <item name="colorOnSecondary">@color/sobre_primario</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/tinta</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorOnBackground">@color/tinta</item>
+        <item name="android:textColorPrimary">@color/tinta</item>
+        <item name="android:textColorSecondary">@color/tinta_suave</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">@bool/barra_clara</item>
+        <item name="fontFamily">@font/barlow</item>
+        <item name="android:fontFamily">@font/barlow</item>
+        <item name="materialButtonStyle">@style/Boton</item>
+        <item name="textInputStyle">@style/Campo</item>
+        <item name="materialAlertDialogTheme">@style/Dialogo</item>
+        <item name="alertDialogTheme">@style/Dialogo</item>
+    </style>
 
-        <!-- Colores secundarios -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorOnSecondary">@color/black</item>
+    <!-- La escena verde llega hasta la barra de estado -->
+    <style name="Theme.InventarioTiendas.Acceso">
+        <item name="android:statusBarColor">@color/escena_cielo</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 
-        <!-- Para que TextInputLayout y botones usen Material -->
-        <item name="materialButtonStyle">@style/Widget.MaterialComponents.Button</item>
-        <item name="textInputStyle">@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense</item>
+    <style name="Dialogo" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/Boton.Texto</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Boton.Texto</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Boton.Texto</item>
+    </style>
+
+    <style name="Boton" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="Boton.Texto" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Botones de elección: tipo, estado y piezas a reparar -->
+    <style name="Boton.Opcion" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/opcion_texto</item>
+        <item name="backgroundTint">@color/opcion_fondo</item>
+        <item name="strokeColor">@color/borde</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+
+    <style name="Boton.Paso" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+    </style>
+
+    <style name="Campo" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/superficie</item>
+        <item name="boxStrokeColor">@color/campo_borde</item>
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+    </style>
+
+    <style name="Filtro" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/opcion_fondo</item>
+        <item name="chipStrokeColor">@color/borde</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="chipEndPadding">8dp</item>
+        <item name="android:textAppearance">@style/TextoFiltro</item>
+        <item name="android:textColor">@color/opcion_texto</item>
+    </style>
+
+    <style name="TextoFiltro" parent="TextAppearance.MaterialComponents.Chip">
+        <item name="fontFamily">@font/barlow_semibold</item>
+        <item name="android:fontFamily">@font/barlow_semibold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Etiqueta" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

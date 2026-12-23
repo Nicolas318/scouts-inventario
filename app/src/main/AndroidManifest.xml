@@ -15,7 +15,8 @@
             android:name=".LoginActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.InventarioTiendas">
+            android:theme="@style/Theme.InventarioTiendas.Acceso"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -23,7 +24,8 @@
             </intent-filter>
         </activity>
         <activity android:name=".ListaTiendasActivity" />
-        <activity android:name=".DetalleTiendaActivity" />
+        <activity android:name=".DetalleTiendaActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
