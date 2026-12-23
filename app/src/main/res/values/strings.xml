@@ -1,3 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">InventarioTiendas</string>
+    <plurals name="piquetas">
+        <item quantity="one">%d piqueta</item>
+        <item quantity="many">%d piquetas</item>
+        <item quantity="other">%d piquetas</item>
+    </plurals>
+    <plurals name="gomas">
+        <item quantity="one">%d goma</item>
+        <item quantity="many">%d gomas</item>
+        <item quantity="other">%d gomas</item>
+    </plurals>
 </resources>

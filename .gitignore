@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Claves de firma: nunca en el repositorio
+*.jks
+*.keystore
+*keystore.properties

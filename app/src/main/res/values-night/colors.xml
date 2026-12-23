@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#101713</color>
+    <color name="superficie">#1C2620</color>
+    <color name="tinta">#E9F0EB</color>
+    <color name="tinta_suave">#A9B8AF</color>
+    <color name="borde">#3A4940</color>
+    <color name="borde_campo">#7C8C82</color>
+    <color name="primario">#8FD0AC</color>
+    <color name="sobre_primario">#0C2418</color>
+    <color name="seleccion">#2B4236</color>
+    <color name="error">#FF9C8C</color>
+    <color name="nueva_fondo">#1D3854</color>
+    <color name="nueva_texto">#B5D4F5</color>
+    <color name="usada_fondo">#26402F</color>
+    <color name="usada_texto">#B4DCC0</color>
+    <color name="reparar_fondo">#572A10</color>
+    <color name="reparar_texto">#FFC29B</color>
+    <color name="marca_tienda">#FF8A7A</color>
+    <color name="marca_chupete">#8DBEF5</color>
+    <color name="marca_viento">#F0BE55</color>
+    <color name="panel_dibujo">#26322B</color>
+    <color name="aviso_fondo">#E9F0EB</color>
+    <color name="aviso_texto">#17231D</color>
+</resources>
