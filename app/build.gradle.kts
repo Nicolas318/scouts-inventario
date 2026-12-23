@@ -9,7 +9,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.inventariotiendas"
+        applicationId = "io.github.nicolas318.inventariotiendas"
         minSdk = 24
         targetSdk = 36
         versionCode = 2
