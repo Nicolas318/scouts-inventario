@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada persona solo ve y modifica las tiendas de su grupo.
+    // El grupo viene en su cuenta (claim "group"), no lo puede elegir la app.
+    match /tiendas/{id} {
+      function miGrupo() {
+        return request.auth.token.group;
+      }
+
+      allow get: if request.auth != null && (resource == null || resource.data.grupo == miGrupo());
+      allow list: if request.auth != null && resource.data.grupo == miGrupo();
+      allow create: if request.auth != null && request.resource.data.grupo == miGrupo();
+      // Una tienda no se puede pasar a otro grupo
+      allow update: if request.auth != null
+        && resource.data.grupo == miGrupo()
+        && request.resource.data.grupo == resource.data.grupo;
+      allow delete: if request.auth != null && resource.data.grupo == miGrupo();
+    }
+
+    // Todo lo demás queda cerrado: lo que no se permite aquí, se deniega.
+  }
+}

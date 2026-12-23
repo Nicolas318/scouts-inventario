@@ -53,9 +53,14 @@ La tipografía Barlow se usa con licencia OFL (`licenses/Barlow-OFL.txt`).
 - En un emulador: `./gradlew connectedDebugAndroidTest`. No lo ejecutes con tu móvil conectado, porque
   puede desinstalar la app.
 
-Las pruebas de lista, guardado y conflictos usan un Firebase local, nunca los datos reales. Necesitan los
-emuladores de Auth (puerto 9099) y Firestore (puerto 8080) de `firebase-tools`, iniciados con el ID de
-proyecto de `google-services.json`. Si no están en marcha, se omiten.
+Las pruebas de lista, guardado y conflictos usan un Firebase local, nunca los datos reales. Inícialo antes con
+`firebase emulators:start --only auth,firestore --project <ID de proyecto de google-services.json>`.
+Si no está en marcha, se omiten.
+
+## 🔒 Reglas de Firestore
+
+`firestore.rules` es la copia de las reglas publicadas: cada persona solo accede a las tiendas de su grupo.
+Si las cambias aquí, publícalas también en la consola de Firebase.
 
 ## 📦 Instalación y ejecución
 
