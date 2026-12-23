@@ -2,8 +2,6 @@ package com.example.inventariotiendas.ui
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
@@ -13,8 +11,8 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import com.example.inventariotiendas.Formulario
 import com.example.inventariotiendas.Marca
-import com.example.inventariotiendas.Pieza
 import com.example.inventariotiendas.R
+import com.example.inventariotiendas.SimboloMarca
 import kotlin.math.abs
 
 /**
@@ -27,6 +25,13 @@ class AnnotationView @JvmOverloads constructor(
 
     /** Todas las marcas, incluidas las de piezas que ahora no están elegidas */
     var marcas: List<Marca> = emptyList()
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    /** Dibuja un iglú en vez de una canadiense. Ambos dibujos miden lo mismo. */
+    var esIglu: Boolean = false
         set(value) {
             field = value
             invalidate()
@@ -46,21 +51,11 @@ class AnnotationView @JvmOverloads constructor(
     var alTocarSinPieza: () -> Unit = {}
 
     private val dp = resources.displayMetrics.density
-    private val dibujo = AppCompatResources.getDrawable(ctx, R.drawable.tienda_base)!!
+    private val canadiense = AppCompatResources.getDrawable(ctx, R.drawable.tienda_base)!!
+    private val iglu = AppCompatResources.getDrawable(ctx, R.drawable.tienda_iglu)!!
     private val zona = RectF()
-    private val triangulo = Path()
-    private val pinceles = mapOf(
-        Pieza.TIENDA.marca to R.color.marca_tienda,
-        Pieza.CHUPETES.marca to R.color.marca_chupete,
-        Pieza.VIENTOS.marca to R.color.marca_viento
-    ).mapValues { (_, color) ->
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.color = ContextCompat.getColor(ctx, color)
-            strokeWidth = 4 * dp
-            style = Paint.Style.STROKE
-            strokeCap = Paint.Cap.ROUND
-            strokeJoin = Paint.Join.ROUND
-        }
+    private val pinceles = SimboloMarca.COLORES.mapValues { (_, color) ->
+        SimboloMarca.pincel(ContextCompat.getColor(ctx, color), 4 * dp)
     }
 
     private val touchSlop = ViewConfiguration.get(ctx).scaledTouchSlop
@@ -76,7 +71,9 @@ class AnnotationView @JvmOverloads constructor(
         val ancho = Formulario.ANCHO_DIBUJO * escala
         val alto = Formulario.ALTO_DIBUJO * escala
         zona.set((w - ancho) / 2, (h - alto) / 2, (w + ancho) / 2, (h + alto) / 2)
-        dibujo.setBounds(zona.left.toInt(), zona.top.toInt(), zona.right.toInt(), zona.bottom.toInt())
+        for (dibujo in listOf(canadiense, iglu)) {
+            dibujo.setBounds(zona.left.toInt(), zona.top.toInt(), zona.right.toInt(), zona.bottom.toInt())
+        }
     }
 
     // La marca se añade al levantar el dedo sin arrastrar; así desplazar la pantalla no marca nada
@@ -121,7 +118,7 @@ class AnnotationView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        dibujo.draw(canvas)
+        (if (esIglu) iglu else canadiense).draw(canvas)
         val r = 9 * dp
         val borde = r + 3 * dp
         for (m in marcas) {
@@ -130,21 +127,7 @@ class AnnotationView @JvmOverloads constructor(
             // Una marca fuera del dibujo se enseña en el borde en vez de perderse de vista
             val x = (zona.left + m.x * zona.width()).coerceIn(borde, maxOf(borde, width - borde))
             val y = (zona.top + m.y * zona.height()).coerceIn(borde, maxOf(borde, height - borde))
-            when (m.tipo) {
-                Pieza.TIENDA.marca -> {
-                    canvas.drawLine(x - r, y - r, x + r, y + r, pincel)
-                    canvas.drawLine(x - r, y + r, x + r, y - r, pincel)
-                }
-                Pieza.CHUPETES.marca -> canvas.drawCircle(x, y, r, pincel)
-                else -> {
-                    triangulo.rewind()
-                    triangulo.moveTo(x, y - r)
-                    triangulo.lineTo(x + r, y + r * 0.8f)
-                    triangulo.lineTo(x - r, y + r * 0.8f)
-                    triangulo.close()
-                    canvas.drawPath(triangulo, pincel)
-                }
-            }
+            SimboloMarca.dibujar(canvas, m.tipo, x, y, r, pincel)
         }
     }
 }

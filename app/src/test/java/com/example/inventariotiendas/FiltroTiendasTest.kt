@@ -37,4 +37,13 @@ class FiltroTiendasTest {
         assertEquals(0, FiltroTiendas.contar(tiendas, "Nueva"))
         assertEquals(3, FiltroTiendas.contar(tiendas, null))
     }
+
+    @Test
+    fun elInformeFiltraPorEstadoOAgrupaTodas() {
+        val nueva = Tienda(nombre_tienda = "Zeta", estado = "Nueva")
+        fun informe(estado: String?) =
+            FiltroTiendas.paraInforme(tiendas + nueva, estado).map { it.nombre_tienda }
+        assertEquals(listOf("Lince Azul", "Zorro"), informe("Reparar"))
+        assertEquals(listOf("Zeta", "Águila", "Lince Azul", "Zorro"), informe(null))
+    }
 }

@@ -16,5 +16,11 @@ object FiltroTiendas {
         }
     }
 
+    /** Tiendas del informe: las de [estado], o todas agrupadas por estado si es null */
+    fun paraInforme(tiendas: List<Tienda>, estado: String?): List<Tienda> =
+        filtrar(tiendas, "", estado).sortedBy { t ->
+            Formulario.ESTADOS.indexOf(t.estado).let { if (it < 0) Formulario.ESTADOS.size else it }
+        }
+
     fun contar(tiendas: List<Tienda>, estado: String?): Int = filtrar(tiendas, "", estado).size
 }

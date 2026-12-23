@@ -1,0 +1,37 @@
+<!-- Iglú desplegado visto desde arriba. Mismo tamaño que tienda_base: las marcas usan esas medidas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="238dp"
+    android:height="270dp"
+    android:viewportWidth="238"
+    android:viewportHeight="270">
+    <!-- Suelo -->
+    <path
+        android:pathData="M59,72C90,62 148,62 179,72C189,105 189,165 179,198C148,208 90,208 59,198C49,165 49,105 59,72Z"
+        android:strokeColor="@color/tinta"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round" />
+    <!-- Varillas cruzadas -->
+    <path
+        android:pathData="M59,72C82,108 156,162 179,198M179,72C156,108 82,162 59,198"
+        android:strokeColor="@color/tinta"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <!-- Puerta con cremallera y ventilación -->
+    <path
+        android:pathData="M93,205C93,162 145,162 145,205M119,173V205M103,65C105,84 133,84 135,65"
+        android:strokeColor="@color/tinta"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- Vientos y esquinas -->
+    <path
+        android:pathData="M59,72L37,50M179,72L201,50M59,198L37,220M179,198L201,220M52,135H22M186,135H216M119,64V32M93,205L82,234M145,205L156,234"
+        android:strokeColor="@color/tinta"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- Piquetas -->
+    <path
+        android:pathData="M37,50h0.01M201,50h0.01M37,220h0.01M201,220h0.01M22,135h0.01M216,135h0.01M119,32h0.01M82,234h0.01M156,234h0.01"
+        android:strokeColor="@color/tinta"
+        android:strokeWidth="8"
+        android:strokeLineCap="round" />
+</vector>

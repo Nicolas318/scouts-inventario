@@ -14,6 +14,7 @@ import com.google.android.material.textfield.TextInputLayout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -101,6 +102,24 @@ class DetalleTiendaTest {
                     assertFalse(a.isFinishing)
                 }
                 SystemClock.sleep(12_000)
+            }
+        }
+    }
+
+    @Test
+    fun elDibujoCambiaConElTipoYSobreviveAlGiro() {
+        ActivityScenario.launch(DetalleTiendaActivity::class.java).use { s ->
+            s.onActivity {
+                val v = it.findViewById<AnnotationView>(R.id.annotationView)
+                assertFalse(v.esIglu)
+                it.findViewById<View>(R.id.btnIglu).performClick()
+                assertTrue(v.esIglu)
+            }
+            s.recreate()
+            s.onActivity {
+                assertTrue(it.findViewById<AnnotationView>(R.id.annotationView).esIglu)
+                it.findViewById<View>(R.id.btnCanadiense).performClick()
+                assertFalse(it.findViewById<AnnotationView>(R.id.annotationView).esIglu)
             }
         }
     }

@@ -13,6 +13,7 @@ Aplicación Android para la gestión de un inventario de tiendas de campaña uti
 - **Uso sin conexión: se ve la última copia y los cambios se envían al recuperar la cobertura**
 - **Aviso si dos personas cambian lo mismo a la vez**
 - **Modo claro y oscuro**
+- **Informe en PDF por estado, con una página por tienda**
 
 ## 🛠️ Tecnologías utilizadas
 
@@ -39,6 +40,8 @@ com.example.inventariotiendas
 ├── DetalleTiendaActivity.kt     # Crear, editar y borrar una tienda
 ├── Formulario.kt                # Datos que se editan: comparación, conflictos y marcas
 ├── AnnotationView.kt            # Dibujo sobre el que se marcan los daños
+├── InformePdf.kt                # Informe en PDF, una página por tienda
+├── SimboloMarca.kt              # Símbolos de las marcas, en pantalla y en el informe
 ├── GrupoUsuario.kt              # Grupo del usuario, también sin conexión
 ├── Bordes.kt                    # Espacio para las barras del sistema
 └── Tienda.kt                    # Documento de Firestore

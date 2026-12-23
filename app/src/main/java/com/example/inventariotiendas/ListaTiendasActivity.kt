@@ -1,5 +1,7 @@
 package com.example.inventariotiendas
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -8,6 +10,7 @@ import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.content.FileProvider
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.inventariotiendas.databinding.ActivityListaTiendasBinding
@@ -19,6 +22,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.MetadataChanges
 import com.google.firebase.firestore.Query
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlin.concurrent.thread
 
 class ListaTiendasActivity : AppCompatActivity() {
 
@@ -60,11 +68,85 @@ class ListaTiendasActivity : AppCompatActivity() {
         binding.btnMenu.setOnClickListener { boton ->
             PopupMenu(this, boton).apply {
                 inflate(R.menu.lista)
-                setOnMenuItemClickListener { confirmarCierreDeSesion(); true }
+                setOnMenuItemClickListener { opcion ->
+                    if (opcion.itemId == R.id.informePdf) elegirInforme() else confirmarCierreDeSesion()
+                    true
+                }
             }.show()
         }
 
         cargarTiendas(currentUser)
+    }
+
+    private fun elegirInforme() {
+        val todas = tiendas
+        if (todas.isNullOrEmpty()) {
+            mostrarError("No hay tiendas para el informe", null)
+            return
+        }
+        val opciones = listOf<String?>(null) + Formulario.ESTADOS
+        val textos = opciones.map { "${it ?: "Todas"} (${FiltroTiendas.contar(todas, it)})" }
+        // Se propone el estado por el que ya se está filtrando
+        var elegida = when (binding.filtros.checkedChipId) {
+            R.id.chipNueva -> 1
+            R.id.chipUsada -> 2
+            R.id.chipReparar -> 3
+            else -> 0
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Informe en PDF: una página por tienda")
+            .setSingleChoiceItems(textos.toTypedArray(), elegida) { _, i -> elegida = i }
+            .setPositiveButton("Abrir") { _, _ -> crearInforme(todas, opciones[elegida], compartir = false) }
+            .setNegativeButton("Compartir") { _, _ -> crearInforme(todas, opciones[elegida], compartir = true) }
+            .setNeutralButton("Cancelar", null)
+            .show()
+    }
+
+    private fun crearInforme(todas: List<Tienda>, estado: String?, compartir: Boolean) {
+        val elegidas = FiltroTiendas.paraInforme(todas, estado)
+        if (elegidas.isEmpty()) {
+            mostrarError("No hay ninguna tienda con el estado «$estado»", null)
+            return
+        }
+        val aviso = Snackbar.make(binding.root, "Preparando el informe…", Snackbar.LENGTH_INDEFINITE)
+            .setAnchorView(binding.fabAdd)
+        aviso.show()
+        val fecha = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val nombre = "Tiendas ${estado ?: "todas"} $fecha"
+        thread {
+            val archivo = try {
+                InformePdf(this).crear(elegidas, nombre)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error al crear el informe", e)
+                null
+            }
+            runOnUiThread {
+                aviso.dismiss()
+                if (isDestroyed) return@runOnUiThread
+                if (archivo == null) mostrarError("No se pudo crear el informe", null)
+                else enviarInforme(archivo, compartir)
+            }
+        }
+    }
+
+    private fun enviarInforme(archivo: File, compartir: Boolean) {
+        val uri = FileProvider.getUriForFile(this, "$packageName.archivos", archivo)
+        val enviar = Intent(Intent.ACTION_SEND).setType("application/pdf")
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        enviar.clipData = ClipData.newRawUri(archivo.name, uri)
+        if (!compartir) {
+            try {
+                startActivity(
+                    Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf")
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                )
+                return
+            } catch (e: ActivityNotFoundException) {
+                Log.w(TAG, "No hay ninguna app para ver PDF: se ofrece compartir", e)
+            }
+        }
+        startActivity(Intent.createChooser(enviar, "Compartir informe"))
     }
 
     private fun confirmarCierreDeSesion() {

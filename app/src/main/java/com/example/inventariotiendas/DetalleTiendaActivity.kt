@@ -59,6 +59,9 @@ class DetalleTiendaActivity : AppCompatActivity() {
         binding.edtNombre.doAfterTextChanged { binding.campoNombre.error = null }
         prepararContador(binding.edtPiquetas, binding.btnPiquetasMenos, binding.btnPiquetasMas)
         prepararContador(binding.edtGomas, binding.btnGomasMenos, binding.btnGomasMas)
+        binding.grupoTipo.addOnButtonCheckedListener { _, _, _ ->
+            binding.annotationView.esIglu = binding.grupoTipo.checkedButtonId == binding.btnIglu.id
+        }
         binding.grupoEstado.addOnButtonCheckedListener { _, _, _ -> mostrarReparaciones() }
         prepararReparaciones()
 
