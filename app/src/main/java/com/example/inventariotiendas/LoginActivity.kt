@@ -48,6 +48,8 @@ class LoginActivity : AppCompatActivity() {
         binding.tvForgotPassword.setOnClickListener {
             showResetPasswordDialog()
         }
+
+        binding.btnPrivacidad.setOnClickListener { abrirPrivacidad() }
     }
 
     private fun login() {

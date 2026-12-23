@@ -42,6 +42,7 @@ com.example.inventariotiendas
 ├── AnnotationView.kt            # Dibujo sobre el que se marcan los daños
 ├── InformePdf.kt                # Informe en PDF, una página por tienda
 ├── SimboloMarca.kt              # Símbolos de las marcas, en pantalla y en el informe
+├── Privacidad.kt               # Enlace a la política de privacidad (docs/privacidad.html)
 ├── GrupoUsuario.kt              # Grupo del usuario, también sin conexión
 ├── Bordes.kt                    # Espacio para las barras del sistema
 └── Tienda.kt                    # Documento de Firestore
@@ -64,6 +65,7 @@ Si no está en marcha, se omiten.
 
 1. Sube `versionCode` y `versionName` en `app/build.gradle.kts`.
 2. Ejecuta `./gradlew assembleRelease`. El APK queda en `app/build/outputs/apk/release/`.
+   Para Google Play, `./gradlew bundleRelease`: el AAB queda en `app/build/outputs/bundle/release/`.
 
 La clave de firma se lee de `ClavesAndroid/inventario-tiendas.properties`, en la carpeta del usuario
 (`storeFile`, `storePassword`, `keyAlias` y `keyPassword`). Hay que firmar siempre con la misma: si se

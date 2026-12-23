@@ -69,7 +69,11 @@ class ListaTiendasActivity : AppCompatActivity() {
             PopupMenu(this, boton).apply {
                 inflate(R.menu.lista)
                 setOnMenuItemClickListener { opcion ->
-                    if (opcion.itemId == R.id.informePdf) elegirInforme() else confirmarCierreDeSesion()
+                    when (opcion.itemId) {
+                        R.id.informePdf -> elegirInforme()
+                        R.id.privacidad -> abrirPrivacidad()
+                        R.id.cerrarSesion -> confirmarCierreDeSesion()
+                    }
                     true
                 }
             }.show()

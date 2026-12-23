@@ -90,6 +90,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="He olvidado mi contraseña" />
+
+            <Button
+                android:id="@+id/btnPrivacidad"
+                style="@style/Boton.Texto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Política de privacidad" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
