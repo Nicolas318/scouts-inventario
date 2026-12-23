@@ -60,6 +60,15 @@ Las pruebas de lista, guardado y conflictos usan un Firebase local, nunca los da
 `firebase emulators:start --only auth,firestore --project <ID de proyecto de google-services.json>`.
 Si no está en marcha, se omiten.
 
+## 🚀 Versión para repartir
+
+1. Sube `versionCode` y `versionName` en `app/build.gradle.kts`.
+2. Ejecuta `./gradlew assembleRelease`. El APK queda en `app/build/outputs/apk/release/`.
+
+La clave de firma se lee de `ClavesAndroid/inventario-tiendas.properties`, en la carpeta del usuario
+(`storeFile`, `storePassword`, `keyAlias` y `keyPassword`). Hay que firmar siempre con la misma: si se
+pierde, nadie podrá actualizar la app sin desinstalarla.
+
 ## 🔒 Reglas de Firestore
 
 `firestore.rules` es la copia de las reglas publicadas: cada persona solo accede a las tiendas de su grupo.
